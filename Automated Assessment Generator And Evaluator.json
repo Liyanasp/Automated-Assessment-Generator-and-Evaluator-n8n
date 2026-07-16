@@ -1,0 +1,1182 @@
+{
+  "name": "Automated Assessment Generator And Evaluator",
+  "nodes": [
+    {
+      "parameters": {
+        "sendTo": "dhamoofficial08@gmail.com",
+        "subject": "Mark Sheet",
+        "emailType": "text",
+        "message": "=Dear {{ $('Mark Alignment ').item.json.output.Name }},\n\nI hope this message finds you well.\n\nThis is to inform you that your marks for the subject {{ $('On form submission').item.json['Enter your question genrater Title'] }} have been recorded.\n\n{{ $json.output }}\n\nIf you have any questions or doubts, please feel free to reach out.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1600,
+        0
+      ],
+      "id": "41e4c5be-8ac4-4381-b97b-4caf233a2a7b",
+      "name": "Send a message",
+      "webhookId": "304e7dcf-f6ff-42bb-9478-27828a2ba640",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FWF8DouABlVQnB6Z",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -100,
+        -220
+      ],
+      "id": "d522d694-cd02-4085-aeda-cdc93d9d0347",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "njJynOXWd8lW31Os",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "SkillSpark",
+        "formDescription": "Check Your Brain !!!! Based on your Topic.....",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "={{ $json.output[0].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[0].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[0].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[0].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[0].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[1].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[1].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[1].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[1].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[1].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[2].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[2].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[2].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[2].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[2].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[3].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[3].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[3].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[3].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[3].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[4].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[4].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[4].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[4].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[4].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[5].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[5].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[5].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[5].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[5].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[6].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[6].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[6].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[6].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[6].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[7].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[7].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[7].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[7].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[7].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[8].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[8].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[8].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[8].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[8].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "={{ $json.output[9].question }}",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "={{ $json.output[9].options.A }}"
+                  },
+                  {
+                    "option": "={{ $json.output[9].options.B }}"
+                  },
+                  {
+                    "option": "={{ $json.output[9].options.C }}"
+                  },
+                  {
+                    "option": "={{ $json.output[9].options.D }}"
+                  }
+                ]
+              },
+              "multiselect": true
+            },
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "E Mail"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        -420
+      ],
+      "id": "b1d5e49f-8d8f-49fa-a66a-ee7e28ff0d5d",
+      "name": "Wait",
+      "webhookId": "5e10b960-a96b-4948-b156-9830c1d218d8"
+    },
+    {
+      "parameters": {
+        "formTitle": "Question Generate ",
+        "formDescription": "User can enter the topic what Prefer",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Enter your question genrater Title",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -460,
+        -420
+      ],
+      "id": "4122f460-69e9-4ab6-8832-2e63029bdd60",
+      "name": "On form submission",
+      "webhookId": "d2fbb6b3-de87-4090-8d68-809c5293723a"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nconst text = rows.map((row) => Object.values(row.json).join(\", \")).join(\"\\n\");\n\nreturn { text };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        -420
+      ],
+      "id": "f50ff743-4887-42ab-be2e-56c46ea72d47",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1xypUM56y1KTZ2th3sgC81GyKJIY_yhxj5zXaAxLuGmU",
+          "mode": "list",
+          "cachedResultName": "Type of test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xypUM56y1KTZ2th3sgC81GyKJIY_yhxj5zXaAxLuGmU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xypUM56y1KTZ2th3sgC81GyKJIY_yhxj5zXaAxLuGmU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Enter your question genrater Title",
+              "displayName": "Enter your question genrater Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -220,
+        -420
+      ],
+      "id": "4a41ad87-f193-49e5-81e1-cd9d20c3eac7",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sIYcbw1dXsqUr8Fv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1pTmshQqexPQ-uVLxrNNN0U88Phayqp6wNh5FUUIZfQE",
+          "mode": "list",
+          "cachedResultName": "Answer",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pTmshQqexPQ-uVLxrNNN0U88Phayqp6wNh5FUUIZfQE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pTmshQqexPQ-uVLxrNNN0U88Phayqp6wNh5FUUIZfQE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Which of the following is a subfield of AI that focuses on enabling computers to learn from data without being explicitly programmed?",
+              "displayName": "Which of the following is a subfield of AI that focuses on enabling computers to learn from data without being explicitly programmed?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "What type of Machine Learning involves training a model on labeled data?",
+              "displayName": "What type of Machine Learning involves training a model on labeled data?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Which of the following algorithms is commonly used for classification problems in Machine Learning?",
+              "displayName": "Which of the following algorithms is commonly used for classification problems in Machine Learning?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "What does the acronym \"NLP\" stand for in the context of AI?",
+              "displayName": "What does the acronym \"NLP\" stand for in the context of AI?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Which of the following is a technique used to reduce the dimensionality of data while retaining important information?",
+              "displayName": "Which of the following is a technique used to reduce the dimensionality of data while retaining important information?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "In Reinforcement Learning, what is the \"agent\" responsible for?",
+              "displayName": "In Reinforcement Learning, what is the \"agent\" responsible for?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "What is the purpose of a \"loss function\" in Machine Learning?",
+              "displayName": "What is the purpose of a \"loss function\" in Machine Learning?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Which of the following is a common evaluation metric for regression models?",
+              "displayName": "Which of the following is a common evaluation metric for regression models?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "What is \"overfitting\" in Machine Learning?",
+              "displayName": "What is \"overfitting\" in Machine Learning?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Which of these AI applications is commonly used for fraud detection?",
+              "displayName": "Which of these AI applications is commonly used for fraud detection?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "E Mail",
+              "displayName": "E Mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        880,
+        -420
+      ],
+      "id": "018e508b-51c5-45b4-8a45-6771a1b662d5",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sIYcbw1dXsqUr8Fv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        400,
+        40
+      ],
+      "id": "0b7178d5-c970-4ed9-9610-d5efda63a510",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "njJynOXWd8lW31Os",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1sGUh4AJnfQ_UVtcTzb0ILsumMjYCEAByMCBsSo0EOHg",
+          "mode": "list",
+          "cachedResultName": "mark",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sGUh4AJnfQ_UVtcTzb0ILsumMjYCEAByMCBsSo0EOHg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sGUh4AJnfQ_UVtcTzb0ILsumMjYCEAByMCBsSo0EOHg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.output.Name }}",
+            "Total_Mark": "={{ $json.output.Total_Marks }}",
+            "Email": "={{ $json.output.Email }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total_Mark",
+              "displayName": "Total_Mark",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        760,
+        -180
+      ],
+      "id": "45e18b07-4fec-4cc8-923b-835a7fa8d985",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sIYcbw1dXsqUr8Fv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI question generator aligned with the AICTE curriculum.\n\nGenerate 10 multiple choice questions on the topic: \"{{ $('On form submission').item.json['Enter your question genrater Title'] }}\"\n\nGuidelines:\n- Provide only:\n  - Question text\n  - Four options labeled A, B, C, D\n  - Internally, also return the correct option (A/B/C/D), but DO NOT display it to the user.\nprovide me a answer also this questions below the all the questions",
+        "options": {
+          "systemMessage": "You are a helpful assistant. u also gave me a anwer to the question."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        20,
+        -420
+      ],
+      "id": "a881ed9c-2bbc-4db1-b26c-a3f9cf921c52",
+      "name": "Question Genrater"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.output }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"array\",\n  \"items\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"question\": { \"type\": \"string\" },\n      \"options\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"A\": { \"type\": \"string\" },\n          \"B\": { \"type\": \"string\" },\n          \"C\": { \"type\": \"string\" },\n          \"D\": { \"type\": \"string\" }\n        },\n        \"required\": [\"A\", \"B\", \"C\", \"D\"]\n      },\n      \"answer\": {\n        \"type\": \"string\",\n        \"enum\": [\"A\", \"B\", \"C\", \"D\"]\n      }\n    },\n    \"required\": [\"question\", \"options\", \"answer\"]\n  }\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        360,
+        -420
+      ],
+      "id": "7854c0c9-7d99-4bfc-b790-5c2d8fa55917",
+      "name": "Alignment Questions"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI evaluator. Your task is to evaluate a student's quiz performance by comparing their selected answers ({{ $json.text }}) with the correct answers (also as full text).\n\nInstructions:\n- You will receive:\n  - Student's name and email\n  - A list of the student's selected answers (as option text, not A/B/C/D)\n  - A list of correct answers (also as option text)\n- For each correct match, assign 1 mark\n- For incorrect answers, assign 0\n- Count the number of correct answers\n\nReturn the result in the following JSON format:\n{\n  \"Name\": \"<student name>\",\n  \"Email\": \"<student email>\",\n  \"Correct_Answers\": <number of correct matches>,\n  \"Total_Questions\": 10\n}\n{{ $json.Name }},{{ $json['E Mail'] }},answer of this question is {{ $('Alignment Questions').item.json.output[0].options.B }},{{ $('Alignment Questions').item.json.output[1].options.C }},{{ $('Alignment Questions').item.json.output[2].options.C }},{{ $('Alignment Questions').item.json.output[4].options.C }},{{ $('Alignment Questions').item.json.output[6].options.B }},{{ $('Alignment Questions').item.json.output[7].options.D }},{{ $('Alignment Questions').item.json.output[8].options.C }},{{ $('Alignment Questions').item.json.output[9].options.C }},",
+        "options": {
+          "systemMessage": "You are an intelligent quiz evaluator AI. For each multiple-choice question, use your general knowledge to determine the correct answer, compare it with the student’s chosen option, and assign marks accordingly. Use the format: .i want output format like out of ten (10/10,or 8/10 ) i want like that output\n\nQ1 – Answer: B – Mark: 1  \n...  \nTotal: X / Y\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        80,
+        -180
+      ],
+      "id": "fa91cf25-9831-4a5e-8257-09c3ec5a20cb",
+      "name": " Evaluator"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.output }},{{ $('Wait').item.json.Name }},{{ $('Wait').item.json['E Mail'] }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Name\": {\n      \"type\": \"string\"\n    },\n    \"Total_Marks\": {\n      \"type\": \"string\",\n      \"pattern\": \"^\\\\d+\\\\s?/\\\\s?10$\"\n    },\n     \"Email\": {\n      \"type\": \"string\",\n      \"format\": \"email\"\n    }\n  },\n  \"required\": [\"Name\",\"Total_Marks\", \"Email\"]\n}\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        -180
+      ],
+      "id": "2635229e-52f3-46e7-810c-43ab8c2190d9",
+      "name": "Mark Alignment "
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=From the given data, extract and format the following fields for each student:\n- Name\n- Total Marks\n- Email\n\nPresent the output in **table-like format** (like in Google Sheets or CSV), aligned row by row.\n\nFormat the student data in the following table-like structure:\n\nName : {{ $('Mark Alignment ').item.json.output.Name }} \nTotal Marks : {{ $('Mark Alignment ').item.json.output.Total_Marks }}\n Email : {{ $('Mark Alignment ').item.json.output.Email }}\n\nFeedback:\nbased on the mark you can give them two line positive feedback\n\nRepeat the above block for each student record.\n\nDo not include any explanation, just the table content.\n\nHere is the data:\n{{ $json.textData }}",
+        "options": {
+          "systemMessage": "i want output look like is name:\"\",email:\"\"\",total mark:\"\" "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        -180
+      ],
+      "id": "c03dd22e-d488-4229-8d96-55d964980413",
+      "name": "E-Mail Sender"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst textData = items.map((item) => JSON.stringify(item.json)).join(\", \");\n\nreturn { textData };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        -180
+      ],
+      "id": "0cce43f3-e811-49ee-8ad0-1287d2a24d2f",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "sendTo": "asmitha.m.ad.2023@snsce.ac.in",
+        "subject": "Students Test Details",
+        "emailType": "text",
+        "message": "https://docs.google.com/spreadsheets/d/1sGUh4AJnfQ_UVtcTzb0ILsumMjYCEAByMCBsSo0EOHg/edit?gid=0#gid=0",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1600,
+        -300
+      ],
+      "id": "9ffca353-8a2a-4453-b187-6bf5eed2ffe7",
+      "name": "Send a message1",
+      "webhookId": "97020ccc-4468-4a28-af62-e7b59114e4a3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FWF8DouABlVQnB6Z",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1sGUh4AJnfQ_UVtcTzb0ILsumMjYCEAByMCBsSo0EOHg/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sGUh4AJnfQ_UVtcTzb0ILsumMjYCEAByMCBsSo0EOHg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1800,
+        -160
+      ],
+      "id": "bc0db183-b785-4c02-b367-63850b56ca69",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sIYcbw1dXsqUr8Fv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst textData = items.map((item) => JSON.stringify(item.json)).join(\", \");\n\nreturn { textData };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2020,
+        -160
+      ],
+      "id": "16594292-f932-4fdc-a2c6-091b9ebdece6",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2460,
+        100
+      ],
+      "id": "21e9e9d7-7fe4-4be0-9ad4-3df1bb06c6c1",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "njJynOXWd8lW31Os",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "asmitha.m.ad.2023@snsce.ac.in",
+        "subject": "Rank List",
+        "emailType": "text",
+        "message": "=Rank of the Students Based on there Mark :\n\n{{ $json.output[0].name }} | {{ $json.output[0].marks }} | {{ $json.output[0].email }} |{{ $json.output[0].rank }}\n{{ $json.output[1].name }} | {{ $json.output[1].marks }} | {{ $json.output[1].email }} | {{ $json.output[1].rank }}\n{{ $json.output[2].name }} | {{ $json.output[2].marks }} | {{ $json.output[2].email }} | {{ $json.output[2].rank }} | {{ $json.output[3].name }} | {{ $json.output[3].marks }} | {{ $json.output[3].email }} | {{ $json.output[3].rank }}\n{{ $json.output[4].name }} | {{ $json.output[4].marks }} | {{ $json.output[4].email }} | {{ $json.output[4].rank }} \n{{ $json.output[5].name }} | {{ $json.output[5].marks }} | {{ $json.output[5].email }} | {{ $json.output[5].rank }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3020,
+        -160
+      ],
+      "id": "8a01bfb0-a71b-4e17-84cb-f1ffe2da6c11",
+      "name": "Send a message2",
+      "webhookId": "ec0b65a0-b7f1-405b-a310-ab1e76878b0f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FWF8DouABlVQnB6Z",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a data analyst.\n\nYou are given a list of students from an Excel sheet with the following columns:\nName, Marks, Email\n\nYour task:\n1. Sort the students in *descending order* based on their 'Marks'.\n2. Assign a new column called *'Rank'* using *standard competition ranking* rules:\n   - The highest mark gets Rank 1.\n   - If two or more students have the same marks, they get the *same rank*.\n   - The next rank is *skipped* based on the number of duplicates. (Example: If two students share Rank 2, the next rank is 4).\n3. Show the final table with these columns:\n* Name | Marks | Email | Rank*\ni need a output in table format\n\nOnly output the final ranked table. Do not explain your steps.\n{{ $json.textData }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        -160
+      ],
+      "id": "a0d445f9-867f-4af0-a85d-fb53dd91f5f2",
+      "name": "Rank Genrater"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.output }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"title\": \"StudentsInput\",\n  \"type\": \"array\",\n  \"items\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"name\":  { \"type\": \"string\" },\n      \"marks\": {\n        \"type\": \"string\",\n        \"pattern\": \"^[0-9]{1,2}/10$\"\n      },\n      \"email\": { \"type\": \"string\", \"format\": \"email\" },\n      \"rank\":  { \"type\": \"integer\", \"minimum\": 1 }\n    },\n    \"required\": [\"name\", \"marks\", \"email\", \"rank\"],\n    \"additionalProperties\": false\n  }\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        2640,
+        -160
+      ],
+      "id": "d0ab2ac8-52fd-40a1-9068-1c44691e14d9",
+      "name": "Rank Alignment"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Question Genrater",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Alignment Questions",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Question Genrater",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": " Evaluator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Mark Alignment ",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "E-Mail Sender",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": " Evaluator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Question Genrater": {
+      "main": [
+        [
+          {
+            "node": "Alignment Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alignment Questions": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " Evaluator": {
+      "main": [
+        [
+          {
+            "node": "Mark Alignment ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Alignment ": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-Mail Sender": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "E-Mail Sender",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Rank Genrater",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Rank Genrater",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Rank Alignment",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank Genrater": {
+      "main": [
+        [
+          {
+            "node": "Rank Alignment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank Alignment": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "575d2174-91b8-4596-b2de-9a4b96a793fa",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1753b9e109ee46b3890072e5b0213e2db2494cd2a8a43e658257b8d6861e9208"
+  },
+  "id": "DfwVMzBBHxlMtZdY",
+  "tags": []
+}
